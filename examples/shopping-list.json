@@ -1,0 +1,200 @@
+[
+  {
+    "ingredient": "Aubergine",
+    "recipe_count": 2,
+    "recipes": "Aubergine & hummus grills; Aubergine couscous salad",
+    "measures": "2; 1 sliced"
+  },
+  {
+    "ingredient": "Avocado",
+    "recipe_count": 1,
+    "recipes": "Avocado dip with new potatoes",
+    "measures": "3 Large"
+  },
+  {
+    "ingredient": "Baby New Potatoes",
+    "recipe_count": 1,
+    "recipes": "Avocado dip with new potatoes",
+    "measures": "1.25kg"
+  },
+  {
+    "ingredient": "Basil Leaves",
+    "recipe_count": 1,
+    "recipes": "Air fryer patatas bravas",
+    "measures": "To serve"
+  },
+  {
+    "ingredient": "Bread",
+    "recipe_count": 1,
+    "recipes": "Aubergine & hummus grills",
+    "measures": "3 sliced thinly"
+  },
+  {
+    "ingredient": "Cherry Tomatoes",
+    "recipe_count": 2,
+    "recipes": "Aubergine & hummus grills; Aubergine couscous salad",
+    "measures": "200g"
+  },
+  {
+    "ingredient": "Couscous",
+    "recipe_count": 1,
+    "recipes": "Aubergine couscous salad",
+    "measures": "140g"
+  },
+  {
+    "ingredient": "Cumin Seeds",
+    "recipe_count": 1,
+    "recipes": "Avocado dip with new potatoes",
+    "measures": "1 teaspoon"
+  },
+  {
+    "ingredient": "Extra Virgin Olive Oil",
+    "recipe_count": 1,
+    "recipes": "Aubergine & hummus grills",
+    "measures": "Splash"
+  },
+  {
+    "ingredient": "Garlic",
+    "recipe_count": 2,
+    "recipes": "Air fryer patatas bravas; Algerian Flafla (Bell Pepper Salad)",
+    "measures": "1 clove peeled crushed"
+  },
+  {
+    "ingredient": "Goats Cheese",
+    "recipe_count": 1,
+    "recipes": "Aubergine couscous salad",
+    "measures": "100g"
+  },
+  {
+    "ingredient": "Green Pepper",
+    "recipe_count": 1,
+    "recipes": "Algerian Flafla (Bell Pepper Salad)",
+    "measures": "3"
+  },
+  {
+    "ingredient": "Hot Chilli Powder",
+    "recipe_count": 1,
+    "recipes": "Avocado dip with new potatoes",
+    "measures": "1 teaspoon"
+  },
+  {
+    "ingredient": "Hummus",
+    "recipe_count": 1,
+    "recipes": "Aubergine & hummus grills",
+    "measures": "300g"
+  },
+  {
+    "ingredient": "Lemon",
+    "recipe_count": 3,
+    "recipes": "Aubergine & hummus grills; Aubergine couscous salad; Avocado dip with new potatoes",
+    "measures": "Juice of 1/2"
+  },
+  {
+    "ingredient": "Lime",
+    "recipe_count": 1,
+    "recipes": "Avocado dip with new potatoes",
+    "measures": "Zest and juice of 1"
+  },
+  {
+    "ingredient": "Mint",
+    "recipe_count": 1,
+    "recipes": "Aubergine couscous salad",
+    "measures": "Handful"
+  },
+  {
+    "ingredient": "Natural Yoghurt",
+    "recipe_count": 1,
+    "recipes": "Avocado dip with new potatoes",
+    "measures": "200g"
+  },
+  {
+    "ingredient": "Olive Oil",
+    "recipe_count": 4,
+    "recipes": "Air fryer patatas bravas; Algerian Flafla (Bell Pepper Salad); Aubergine couscous salad; Avocado dip with new potatoes",
+    "measures": "3 tablespoons; 1 tablespoon; 2 tablespoons"
+  },
+  {
+    "ingredient": "Onion",
+    "recipe_count": 1,
+    "recipes": "Air fryer patatas bravas",
+    "measures": "1 chopped"
+  },
+  {
+    "ingredient": "Paprika",
+    "recipe_count": 1,
+    "recipes": "Air fryer patatas bravas",
+    "measures": "1 tblsp"
+  },
+  {
+    "ingredient": "Parsley",
+    "recipe_count": 1,
+    "recipes": "Aubergine & hummus grills",
+    "measures": "40g"
+  },
+  {
+    "ingredient": "Pepper",
+    "recipe_count": 1,
+    "recipes": "Algerian Flafla (Bell Pepper Salad)",
+    "measures": "To taste"
+  },
+  {
+    "ingredient": "Plum Tomatoes",
+    "recipe_count": 1,
+    "recipes": "Algerian Flafla (Bell Pepper Salad)",
+    "measures": "1 Diced"
+  },
+  {
+    "ingredient": "Potatoes",
+    "recipe_count": 1,
+    "recipes": "Air fryer patatas bravas",
+    "measures": "900g"
+  },
+  {
+    "ingredient": "Red Onions",
+    "recipe_count": 1,
+    "recipes": "Algerian Flafla (Bell Pepper Salad)",
+    "measures": "1 tablespoon chopped"
+  },
+  {
+    "ingredient": "Salt",
+    "recipe_count": 1,
+    "recipes": "Algerian Flafla (Bell Pepper Salad)",
+    "measures": "To taste"
+  },
+  {
+    "ingredient": "Tinned Tomatos",
+    "recipe_count": 1,
+    "recipes": "Air fryer patatas bravas",
+    "measures": "225g"
+  },
+  {
+    "ingredient": "Tomato Puree",
+    "recipe_count": 1,
+    "recipes": "Air fryer patatas bravas",
+    "measures": "1 tblsp"
+  },
+  {
+    "ingredient": "Tortillas",
+    "recipe_count": 1,
+    "recipes": "Avocado dip with new potatoes",
+    "measures": "200g"
+  },
+  {
+    "ingredient": "Vegetable Oil",
+    "recipe_count": 1,
+    "recipes": "Aubergine & hummus grills",
+    "measures": "2 tablespoons"
+  },
+  {
+    "ingredient": "Vegetable Stock",
+    "recipe_count": 1,
+    "recipes": "Aubergine couscous salad",
+    "measures": "225g"
+  },
+  {
+    "ingredient": "Walnuts",
+    "recipe_count": 1,
+    "recipes": "Aubergine & hummus grills",
+    "measures": "100g"
+  }
+]

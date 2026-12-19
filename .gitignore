@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+*.log
+/recipe-meal-plan.json
+/recipe-meal-plan.csv
+/shopping-list.json
+/shopping-list.csv
+/recipe-plan-seen.json
+node_modules/

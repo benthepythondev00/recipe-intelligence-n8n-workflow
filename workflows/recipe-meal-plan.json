@@ -1,0 +1,408 @@
+{
+  "name": "Build a weekly recipe meal plan and shopping list",
+  "nodes": [
+    {
+      "name": "Start here",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -780,
+        -460
+      ],
+      "parameters": {
+        "width": 560,
+        "height": 400,
+        "content": "## Weekly recipe meal plan and shopping list for n8n\n\nRuns the [Recipe & Meal Intelligence](https://apify.com/benthepythondev/recipe-intelligence) Actor weekly, keeps recipes you have not planned recently, caps the plan to the number of days you want, merges every ingredient into one shopping list, sends a digest to Slack and appends recipe rows and shopping list rows to Google Sheets.\n\n**Who it is for:** meal-planning and grocery-list automators, developers prototyping cooking apps, nutrition and meal-prep planners, and n8n users who want structured recipes without a self-hosted recipe manager.\n\n**How it works:** set search type, query, category or cuisine, plan size, filters and dedupe days below, attach an Apify token, run once to confirm rows, then activate the weekly schedule. Planned recipe IDs live in n8n workflow static data for 30 days by default, so no database is needed.\n\n**Requirements:** an Apify API token in a Header Auth credential with header name `Authorization` and value `Bearer YOUR_APIFY_TOKEN`. Replace the Slack webhook and Google Sheet ID placeholders before activating.\n\n**Cost:** Apify pay-per-event pricing. On 19 December 2026 the Free plan charged $0.00005 per run start and $0.005 per saved recipe ($5.00 per 1,000), and the Store page listed from $4.00 per 1,000 results on higher plans. Check the Actor page for current rates and keep `maxResults` small."
+      }
+    },
+    {
+      "name": "Configure your meal plan",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -180,
+        -460
+      ],
+      "parameters": {
+        "width": 400,
+        "height": 300,
+        "content": "### 1. Configure your meal plan\nEdit **Set plan settings**. `searchType` accepts name, ingredient, category, area or random. `searchQuery` is the recipe name or ingredient, for example chicken or garlic. `category` accepts Beef, Chicken, Dessert, Lamb, Miscellaneous, Pasta, Pork, Seafood, Side, Starter, Vegan, Vegetarian, Breakfast or Goat. `area` accepts a cuisine such as Italian, Mexican, Indian or Japanese. `maxResults` accepts 1 to 200 (random returns up to 10). `planSize` caps how many recipes enter the plan and the shopping list. `minIngredients` and `maxIngredients` filter recipes after the Actor run."
+      }
+    },
+    {
+      "name": "Authorize Apify",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        260,
+        -460
+      ],
+      "parameters": {
+        "width": 360,
+        "height": 220,
+        "content": "### 2. Authorize Apify\nCreate an **HTTP Request** credential of type **Header Auth** with header name `Authorization` and value `Bearer YOUR_APIFY_TOKEN`. The full header is `Authorization: Bearer YOUR_APIFY_TOKEN`. Select it on **Run Recipe & Meal Intelligence**. Never paste a token into the JSON export."
+      }
+    },
+    {
+      "name": "How recipes and shopping items are built",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        660,
+        -460
+      ],
+      "parameters": {
+        "width": 460,
+        "height": 300,
+        "content": "### 3. Keep new recipes and merge ingredients\nThe Code node drops the Actor `no_results` marker, repeats the category and ingredient filters locally, drops recipe IDs planned in the last `dedupeDays`, caps the plan at `planSize` and assigns `Day 1`, `Day 2` and so on. It merges ingredients across the selected recipes by name, case-insensitively, keeping every distinct measure. New recipe IDs are stored in n8n workflow static data only for recipes that enter the plan. If nothing is new it returns no items, so Slack and Google Sheets are skipped."
+      }
+    },
+    {
+      "name": "Deliver the digest",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        660,
+        300
+      ],
+      "parameters": {
+        "width": 480,
+        "height": 190,
+        "content": "### 4. Deliver the digest\nReplace the Slack webhook URL in **Set plan settings** and the Google Sheet ID on both Google Sheets nodes. Set the recipe tab name to `Recipe Meal Plan` and the shopping tab name to `Shopping List` (or change both node values). Both destinations receive the same plan; disable a node if you only need one. Recipe data comes from TheMealDB through the Actor; link back to https://www.themealdb.com where you publish recipes."
+      }
+    },
+    {
+      "name": "Every Friday 16:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -780,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "weeksInterval": 1,
+              "triggerAtDay": [
+                5
+              ],
+              "triggerAtHour": 16
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Set plan settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -480,
+        0
+      ],
+      "parameters": {
+        "mode": "manual",
+        "duplicateItem": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "rp1a2b3c4d01",
+              "name": "searchType",
+              "value": "random",
+              "type": "string"
+            },
+            {
+              "id": "rp1a2b3c4d02",
+              "name": "searchQuery",
+              "value": "chicken",
+              "type": "string"
+            },
+            {
+              "id": "rp1a2b3c4d03",
+              "name": "category",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "rp1a2b3c4d04",
+              "name": "area",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "rp1a2b3c4d05",
+              "name": "maxResults",
+              "value": 10,
+              "type": "number"
+            },
+            {
+              "id": "rp1a2b3c4d06",
+              "name": "planSize",
+              "value": 5,
+              "type": "number"
+            },
+            {
+              "id": "rp1a2b3c4d07",
+              "name": "includeIngredient",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "rp1a2b3c4d08",
+              "name": "excludeIngredients",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "rp1a2b3c4d09",
+              "name": "minIngredients",
+              "value": 0,
+              "type": "number"
+            },
+            {
+              "id": "rp1a2b3c4d10",
+              "name": "maxIngredients",
+              "value": 0,
+              "type": "number"
+            },
+            {
+              "id": "rp1a2b3c4d11",
+              "name": "dedupeDays",
+              "value": 30,
+              "type": "number"
+            },
+            {
+              "id": "rp1a2b3c4d12",
+              "name": "slackWebhookUrl",
+              "value": "https://hooks.slack.com/services/REPLACE/WITH/YOUR/WEBHOOK",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "name": "Run Recipe & Meal Intelligence",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -180,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/benthepythondev~recipe-intelligence/run-sync-get-dataset-items?timeout=300&format=json&clean=true",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "={{ JSON.stringify({ searchType: String($json.searchType || 'random').trim().toLowerCase(), searchQuery: String($json.searchQuery || 'chicken').trim() || 'chicken', maxResults: Math.max(1, Math.min(200, Math.round(Number($json.maxResults) || 10))), ...(String($json.category || '').trim() ? { category: String($json.category).trim() } : {}), ...(String($json.area || '').trim() ? { area: String($json.area).trim() } : {}) }) }}",
+        "options": {
+          "timeout": 300000
+        }
+      }
+    },
+    {
+      "name": "Keep new recipes and build shopping list",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        140,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const settings = $('Set plan settings').first().json;\nconst input = $input.all().map((item) => item.json);\nconst rows = input.length === 1 && Array.isArray(input[0]) ? input[0] : input;\nconst clean = (value) => value === null || value === undefined ? '' : String(value).replace(/\\s+/g, ' ').trim();\nconst text = (value) => value === null || value === undefined ? '' : String(value).trim();\nconst splitList = (value) => String(value || '').split(/[\\r\\n,]+/).map((part) => clean(part)).filter(Boolean);\nconst num = (value, fallback) => {\n  const number = Number(value);\n  return Number.isFinite(number) ? number : fallback;\n};\nconst planSize = Math.max(1, Math.min(30, Math.round(num(settings.planSize, 5))));\nconst dedupeDays = Math.max(1, Math.min(365, Math.round(num(settings.dedupeDays, 30))));\nconst minIngredients = Math.max(0, Math.min(50, Math.round(num(settings.minIngredients, 0))));\nconst maxIngredients = Math.max(0, Math.min(50, Math.round(num(settings.maxIngredients, 0))));\nconst includeIngredient = clean(settings.includeIngredient).toLowerCase();\nconst excludeIngredients = splitList(settings.excludeIngredients).map((part) => part.toLowerCase());\nconst ingredientKey = (name) => clean(name).replace(/[.,;:]+$/g, '').trim().toLowerCase();\nconst normalize = (row) => {\n  const recipeId = clean(row.id);\n  const name = clean(row.name);\n  if (!recipeId && !name) return null;\n  const category = clean(row.category);\n  const area = clean(row.area);\n  const ingredients = [];\n  if (Array.isArray(row.ingredients)) {\n    for (const entry of row.ingredients) {\n      if (entry && typeof entry === 'object') {\n        const ingredient = clean(entry.ingredient);\n        const measure = clean(entry.measure);\n        if (ingredient) ingredients.push({ ingredient, measure });\n      } else {\n        const ingredient = clean(entry);\n        if (ingredient) ingredients.push({ ingredient, measure: '' });\n      }\n    }\n  }\n  if (!ingredients.length && Array.isArray(row.ingredients_list)) {\n    for (const part of row.ingredients_list) {\n      const ingredient = clean(part);\n      if (ingredient) ingredients.push({ ingredient, measure: '' });\n    }\n  }\n  const tags = Array.isArray(row.tags) ? row.tags.map((tag) => clean(tag)).filter(Boolean).join('; ') : clean(row.tags);\n  const recipeKey = recipeId || [name, category, area].filter(Boolean).join(':');\n  return {\n    recipe_key: recipeKey,\n    recipe_id: recipeId,\n    plan_day: '',\n    name,\n    category,\n    area,\n    ingredients_count: ingredients.length,\n    ingredients_text: ingredients.map((item) => item.measure ? `${item.ingredient} (${item.measure})` : item.ingredient).join('; '),\n    ingredients_list: ingredients.map((item) => item.ingredient).join('; '),\n    ingredients,\n    tags,\n    youtube_url: clean(row.youtube_url),\n    source_url: clean(row.source_url),\n    image: clean(row.image),\n    instructions: text(row.instructions),\n    extracted_at: clean(row.extracted_at),\n    source: 'recipe-intelligence',\n  };\n};\nconst matches = (item) => {\n  const names = item.ingredients_list.toLowerCase();\n  if (includeIngredient && !names.includes(includeIngredient)) return false;\n  if (excludeIngredients.some((term) => names.includes(term))) return false;\n  if (minIngredients && item.ingredients_count < minIngredients) return false;\n  if (maxIngredients && item.ingredients_count > maxIngredients) return false;\n  return true;\n};\nconst staticData = $getWorkflowStaticData('global');\nconst seen = staticData.recipePlanSeen && typeof staticData.recipePlanSeen === 'object' ? staticData.recipePlanSeen : {};\nconst now = Date.now();\nconst cutoff = now - dedupeDays * 24 * 60 * 60 * 1000;\nconst prunedSeen = {};\nfor (const [key, entry] of Object.entries(seen)) {\n  if (entry && typeof entry === 'object' && typeof entry.seenAt === 'number' && entry.seenAt >= cutoff) {\n    prunedSeen[key] = { seenAt: entry.seenAt, name: typeof entry.name === 'string' ? entry.name : '' };\n  }\n}\nconst candidates = rows.filter((row) => row && typeof row === 'object' && row.status !== 'no_results' && (row.id || row.name));\nconst selected = [];\nconst batchKeys = new Set();\nfor (const row of candidates) {\n  const item = normalize(row);\n  if (!item || !item.recipe_key || batchKeys.has(item.recipe_key)) continue;\n  if (!matches(item)) continue;\n  if (prunedSeen[item.recipe_key]) continue;\n  batchKeys.add(item.recipe_key);\n  selected.push(item);\n  prunedSeen[item.recipe_key] = { seenAt: now, name: item.name };\n  if (selected.length >= planSize) break;\n}\nstaticData.recipePlanSeen = prunedSeen;\nif (!selected.length) return [];\nselected.forEach((item, index) => { item.plan_day = `Day ${index + 1}`; });\nconst shopping = new Map();\nfor (const item of selected) {\n  for (const pair of item.ingredients) {\n    const key = ingredientKey(pair.ingredient);\n    if (!key) continue;\n    if (!shopping.has(key)) shopping.set(key, { ingredient: pair.ingredient, recipes: [], measures: [] });\n    const entry = shopping.get(key);\n    if (item.name && !entry.recipes.includes(item.name)) entry.recipes.push(item.name);\n    if (pair.measure && !entry.measures.includes(pair.measure)) entry.measures.push(pair.measure);\n  }\n}\nconst shoppingList = Array.from(shopping.keys()).sort().map((key) => {\n  const entry = shopping.get(key);\n  return {\n    ingredient: entry.ingredient,\n    recipe_count: entry.recipes.length,\n    recipes: entry.recipes.join('; '),\n    measures: entry.measures.join('; '),\n  };\n});\nconst count = selected.length;\nconst plural = count === 1 ? 'recipe' : 'recipes';\nconst subject = `Recipe meal plan: ${count} new ${plural}, ${shoppingList.length} shopping items`;\nconst lines = [subject, ''];\nselected.forEach((item, index) => {\n  const meta = [item.category, item.area].filter(Boolean).join(' | ');\n  let head = `${index + 1}. ${item.plan_day}: ${item.name || 'Recipe'}`;\n  if (meta) head += ` (${meta})`;\n  if (item.ingredients_count) head += ` - ${item.ingredients_count} ingredients`;\n  lines.push(head);\n  if (item.youtube_url) lines.push(`   Video: ${item.youtube_url}`);\n  if (item.source_url) lines.push(`   Recipe: ${item.source_url}`);\n});\nif (shoppingList.length) {\n  lines.push('');\n  lines.push(`Shopping list (${shoppingList.length} items):`);\n  for (const entry of shoppingList) {\n    const detail = [];\n    if (entry.measures) detail.push(entry.measures);\n    if (entry.recipe_count > 1) detail.push(`x${entry.recipe_count} recipes`);\n    lines.push(`- ${entry.ingredient}${detail.length ? `: ${detail.join('; ')}` : ''}`);\n  }\n}\nlines.push('');\nlines.push('Powered by https://apify.com/benthepythondev/recipe-intelligence');\nconst digest = lines.join('\\n');\nconst recipeRows = selected.map(({ ingredients, ...flat }) => flat);\nreturn [{\n  json: {\n    count,\n    shoppingCount: shoppingList.length,\n    subject,\n    digest,\n    slackWebhookUrl: settings.slackWebhookUrl,\n    recipes: recipeRows,\n    shoppingList,\n  },\n}];"
+      }
+    },
+    {
+      "name": "Send Slack digest",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        520,
+        -180
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.slackWebhookUrl }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"text\": {{ JSON.stringify($json.subject + '\\n\\n' + $json.digest) }}\n}",
+        "options": {
+          "timeout": 15000
+        }
+      }
+    },
+    {
+      "name": "Split recipe rows",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        520,
+        40
+      ],
+      "parameters": {
+        "fieldToSplitOut": "recipes",
+        "options": {}
+      }
+    },
+    {
+      "name": "Append recipes to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        820,
+        40
+      ],
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "REPLACE_GOOGLE_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Recipe Meal Plan"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      }
+    },
+    {
+      "name": "Split shopping items",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        520,
+        220
+      ],
+      "parameters": {
+        "fieldToSplitOut": "shoppingList",
+        "options": {}
+      }
+    },
+    {
+      "name": "Append shopping list to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        820,
+        220
+      ],
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "REPLACE_GOOGLE_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Shopping List"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Every Friday 16:00": {
+      "main": [
+        [
+          {
+            "node": "Set plan settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set plan settings": {
+      "main": [
+        [
+          {
+            "node": "Run Recipe & Meal Intelligence",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Recipe & Meal Intelligence": {
+      "main": [
+        [
+          {
+            "node": "Keep new recipes and build shopping list",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Keep new recipes and build shopping list": {
+      "main": [
+        [
+          {
+            "node": "Send Slack digest",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Split recipe rows",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Split shopping items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split recipe rows": {
+      "main": [
+        [
+          {
+            "node": "Append recipes to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split shopping items": {
+      "main": [
+        [
+          {
+            "node": "Append shopping list to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "recipe-meal-plan-v1",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

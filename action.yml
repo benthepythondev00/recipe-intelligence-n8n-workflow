@@ -1,0 +1,127 @@
+name: Recipe Meal Plan & Shopping List
+description: Run the Recipe & Meal Intelligence Apify Actor to build a weekly meal plan, merged shopping list, Slack digest and CSV/JSON.
+author: benthepythondev
+branding:
+  icon: calendar
+  color: green
+inputs:
+  apify_token:
+    description: Apify API token with permission to run Actors.
+    required: true
+  search_type:
+    description: Actor search mode, one of name, ingredient, category, area or random (random returns up to 10 recipes).
+    required: false
+    default: random
+  search_query:
+    description: Recipe name or ingredient to search for, for example chicken, garlic or pasta.
+    required: false
+    default: chicken
+  category:
+    description: Meal category such as Vegetarian, Chicken, Beef, Seafood, Dessert or Pasta. Leave empty for any.
+    required: false
+    default: ""
+  area:
+    description: Cuisine or area such as Italian, Spanish, Mexican, Indian or Japanese. Leave empty for any.
+    required: false
+    default: ""
+  max_results:
+    description: Maximum recipe rows the Actor returns, 1 to 200 (random mode returns at most 10).
+    required: false
+    default: "10"
+  plan_size:
+    description: Maximum recipes kept for this meal plan and used to build the shopping list, 1 to 30.
+    required: false
+    default: "5"
+  include_ingredient:
+    description: Keep only recipes whose ingredient list contains this text, for example garlic. Empty keeps all.
+    required: false
+    default: ""
+  exclude_ingredients:
+    description: Comma-separated ingredients to avoid, for example mushrooms, olives. Any match drops the recipe.
+    required: false
+    default: ""
+  min_ingredients:
+    description: Minimum number of ingredients per recipe, 0 to 50. Set 0 to keep every recipe count.
+    required: false
+    default: "0"
+  max_ingredients:
+    description: Maximum number of ingredients per recipe, 0 to 50. Set 0 for no upper limit.
+    required: false
+    default: "0"
+  only_new:
+    description: Set true to drop recipe IDs already recorded in state_path within dedupe_days.
+    required: false
+    default: "true"
+  state_path:
+    description: JSON file holding planned recipe keys and timestamps for cross-run deduplication.
+    required: false
+    default: recipe-plan-seen.json
+  dedupe_days:
+    description: Days a planned recipe ID stays suppressed before it may enter a plan again, 1 to 365.
+    required: false
+    default: "30"
+  output_path:
+    description: File path for the JSON array of normalized meal plan recipes.
+    required: false
+    default: recipe-meal-plan.json
+  csv_path:
+    description: File path for the flat CSV of meal plan recipes.
+    required: false
+    default: recipe-meal-plan.csv
+  shopping_output:
+    description: File path for the JSON array of merged shopping list items.
+    required: false
+    default: shopping-list.json
+  shopping_csv:
+    description: File path for the flat CSV of merged shopping list items.
+    required: false
+    default: shopping-list.csv
+outputs:
+  count:
+    description: Number of recipes saved in the meal plan.
+    value: ${{ steps.run.outputs.count }}
+  shopping_count:
+    description: Number of merged shopping list items.
+    value: ${{ steps.run.outputs.shopping_count }}
+  digest:
+    description: Plain-text meal plan and shopping list digest, ready for Slack or email.
+    value: ${{ steps.run.outputs.digest }}
+  output_path:
+    description: Path of the written recipe JSON file.
+    value: ${{ steps.run.outputs.output_path }}
+  csv_path:
+    description: Path of the written recipe CSV file.
+    value: ${{ steps.run.outputs.csv_path }}
+  shopping_output:
+    description: Path of the written shopping list JSON file.
+    value: ${{ steps.run.outputs.shopping_output }}
+  shopping_csv:
+    description: Path of the written shopping list CSV file.
+    value: ${{ steps.run.outputs.shopping_csv }}
+runs:
+  using: composite
+  steps:
+    - id: run
+      shell: bash
+      env:
+        APIFY_TOKEN: ${{ inputs.apify_token }}
+        RECIPE_PLAN_SEARCH_TYPE: ${{ inputs.search_type }}
+        RECIPE_PLAN_SEARCH_QUERY: ${{ inputs.search_query }}
+        RECIPE_PLAN_CATEGORY: ${{ inputs.category }}
+        RECIPE_PLAN_AREA: ${{ inputs.area }}
+        RECIPE_PLAN_MAX_RESULTS: ${{ inputs.max_results }}
+        RECIPE_PLAN_SIZE: ${{ inputs.plan_size }}
+        RECIPE_PLAN_INCLUDE_INGREDIENT: ${{ inputs.include_ingredient }}
+        RECIPE_PLAN_EXCLUDE_INGREDIENTS: ${{ inputs.exclude_ingredients }}
+        RECIPE_PLAN_MIN_INGREDIENTS: ${{ inputs.min_ingredients }}
+        RECIPE_PLAN_MAX_INGREDIENTS: ${{ inputs.max_ingredients }}
+        RECIPE_PLAN_ONLY_NEW: ${{ inputs.only_new }}
+        RECIPE_PLAN_STATE_PATH: ${{ inputs.state_path }}
+        RECIPE_PLAN_DEDUPE_DAYS: ${{ inputs.dedupe_days }}
+      run: |
+        python3 "${{ github.action_path }}/scripts/run_recipe_plan.py" \
+          --output "${{ inputs.output_path }}" \
+          --csv-output "${{ inputs.csv_path }}" \
+          --shopping-output "${{ inputs.shopping_output }}" \
+          --shopping-csv "${{ inputs.shopping_csv }}" \
+          --github-output "$GITHUB_OUTPUT"

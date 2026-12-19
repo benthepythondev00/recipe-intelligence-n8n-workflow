@@ -1,0 +1,36 @@
+# Recipe Meal Plan & Shopping List with n8n and GitHub Actions
+
+> Importable n8n workflow and GitHub Action that run the Recipe & Meal Intelligence Apify Actor, keep unseen recipes for 30 days, cap the plan to the number of days you want, filter by ingredient and ingredient count, merge ingredients into one shopping list and send a digest to Slack with flat Google Sheets rows.
+
+## Key facts
+
+- Workflow file: `workflows/recipe-meal-plan.json`
+- Actor: https://apify.com/benthepythondev/recipe-intelligence
+- Business: apify, publisher benthepythondev
+- Purpose: build a weekly meal plan and merged shopping list from TheMealDB recipe rows returned by an Apify Actor
+- Recipe outputs: recipe_key, recipe_id, plan_day, name, category, area, ingredients_count, ingredients_text, ingredients_list, tags, youtube_url, source_url, image, instructions, extracted_at, source
+- Shopping list outputs: ingredient, recipe_count, recipes, measures
+- Deduplication: planned recipe keys kept in n8n workflow static data for 30 days by default, or a JSON state file with the GitHub Action; only recipes that enter the plan are recorded
+- Deliveries: Slack incoming webhook, Google Sheets append for recipes and shopping items, or JSON and CSV files from the GitHub Action and CLI
+- Credentials: one Apify API token in a Header Auth credential. No TheMealDB key, proxy, database or LLM key.
+- Price: Apify pay-per-event billing on the Actor page. On 19 December 2026 the Free plan charged $0.00005 per run start and $0.005 per saved recipe ($5.00 per 1,000); Bronze $0.0045, Silver $0.00425 and Gold $0.004 per saved recipe; the Store page listed from $4.00 per 1,000 results.
+- Data source: TheMealDB public recipe data through the Actor's official endpoints. TheMealDB terms allow copying and modifying API content but reject reselling the API without permission and reject free-API app store publishing without a paid subscription.
+
+## Files
+
+- [README.md](https://github.com/benthepythondev00/recipe-intelligence-n8n-workflow/blob/main/README.md): setup, settings, output fields, cost and FAQ
+- [recipe-meal-plan.json](https://github.com/benthepythondev00/recipe-intelligence-n8n-workflow/blob/main/workflows/recipe-meal-plan.json): importable n8n workflow
+- [action.yml](https://github.com/benthepythondev00/recipe-intelligence-n8n-workflow/blob/main/action.yml): composite GitHub Action
+- [run_recipe_plan.py](https://github.com/benthepythondev00/recipe-intelligence-n8n-workflow/blob/main/scripts/run_recipe_plan.py): standard-library Python runner
+- [real-run.json](https://github.com/benthepythondev00/recipe-intelligence-n8n-workflow/blob/main/examples/real-run.json): five normalized Vegetarian recipe rows from the live Actor on 19 December 2026
+- [shopping-list.json](https://github.com/benthepythondev00/recipe-intelligence-n8n-workflow/blob/main/examples/shopping-list.json): 33 merged shopping list items built from those five recipes
+
+## Links
+
+- Recipe & Meal Intelligence Actor: https://apify.com/benthepythondev/recipe-intelligence
+- Apify Actor runs API: https://docs.apify.com/api/v2/act-runs-post
+- Apify pay-per-event docs: https://docs.apify.com/platform/actors/monetize/pay-per-event
+- n8n HTTP Request node: https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.httprequest/
+- n8n Schedule Trigger node: https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.scheduletrigger/
+- TheMealDB terms of use: https://www.themealdb.com/terms_of_use.php
+- GitHub Action metadata syntax: https://docs.github.com/en/actions/sharing-automations/creating-actions/metadata-syntax-for-github-actions
